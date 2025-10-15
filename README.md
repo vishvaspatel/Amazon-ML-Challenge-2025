@@ -1,106 +1,130 @@
-# ML Challenge 2025 Problem Statement
+```markdown
+# 🧠 Smart Product Pricing Challenge — ML Challenge 2025 🚀
 
-## Smart Product Pricing Challenge
+> **“Price it right, sell it smart!”** 💡💸
 
-In e-commerce, determining the optimal price point for products is crucial for marketplace success and customer satisfaction. Your challenge is to develop an ML solution that analyzes product details and predict the price of the product. The relationship between product attributes and pricing is complex - with factors like brand, specifications, product quantity directly influence pricing. Your task is to build a model that can analyze these product details holistically and suggest an optimal price.
+---
 
-### Data Description:
+## 📘 Project Description
 
-The dataset consists of the following columns:
+In this project, a machine learning solution was developed to **predict optimal product prices** for e-commerce items using both **textual** and **visual** data.  
+The dataset contained product **titles**, **descriptions**, **Item Pack Quantities (IPQ)**, and **images**.  
+The objective was to build a model that understands these attributes holistically and determines the most suitable price for each product. 🛍️🤖📷
 
-1. **sample_id:** A unique identifier for the input sample
-2. **catalog_content:** Text field containing title, product description and an Item Pack Quantity(IPQ) concatenated.
-3. **image_link:** Public URL where the product image is available for download. 
-   Example link - https://m.media-amazon.com/images/I/71XfHPR36-L.jpg
-   To download images use `download_images` function from `src/utils.py`. See sample code in `src/test.ipynb`.
-4. **price:** Price of the product (Target variable - only available in training data)
+---
 
-### Dataset Details:
+## 🧩 Problem Overview
 
-- **Training Dataset:** 75k products with complete product details and prices
-- **Test Set:** 75k products for final evaluation
+**Goal:** Predict the `price` for each product based on its available features.
 
-### Output Format:
+**Input Columns:**
+- `sample_id` 🆔 – Unique identifier  
+- `catalog_content` 📝 – Combined text field (title, description, IPQ)  
+- `image_link` 🔗🖼️ – Product image URL  
+- `price` 💲 – Target variable (only in training data)
 
-The output file should be a CSV with 2 columns:
+---
 
-1. **sample_id:** The unique identifier of the data sample. Note the ID should match the test record sample_id.
-2. **price:** A float value representing the predicted price of the product.
+## 📂 Dataset Details
 
-Note: Make sure to output a prediction for all sample IDs. If you have less/more number of output samples in the output file as compared to test.csv, your output won't be evaluated.
+- **Training Set:** `dataset/train.csv` — 75,000 samples 📈  
+- **Test Set:** `dataset/test.csv` — 75,000 samples 🧪  
+- **Sample Files:**  
+  - `dataset/sample_test.csv`  
+  - `dataset/sample_test_out.csv` ✅
 
-### File Descriptions:
+---
 
-*Source files*
+## 🧠 Approach
 
-1. **src/utils.py:** Contains helper functions for downloading images from the image_link. You may need to retry a few times to download all images due to possible throttling issues.
-2. **sample_code.py:** Sample dummy code that can generate an output file in the given format. Usage of this file is optional.
+1. **Data Preprocessing** 🧹  
+   - Cleaned and normalized text data  
+   - Parsed IPQ and extracted useful numerical information  
+   - Handled missing values and removed outliers  
 
-*Dataset files*
+2. **Feature Engineering** 🔍  
+   - Generated text embeddings using models such as **BERT** and **Sentence Transformers** ✍️  
+   - Extracted image embeddings using **ResNet**, **EfficientNet**, and **CLIP** 🖼️  
+   - Combined structured features like IPQ and text length statistics 📊  
 
-1. **dataset/train.csv:** Training file with labels (`price`).
-2. **dataset/test.csv:** Test file without output labels (`price`). Generate predictions using your model/solution on this file's data and format the output file to match sample_test_out.csv
-3. **dataset/sample_test.csv:** Sample test input file.
-4. **dataset/sample_test_out.csv:** Sample outputs for sample_test.csv. The output for test.csv must be formatted in the exact same way. Note: The predictions in the file might not be correct
+3. **Modeling** 🔧  
+   - Trained regression models including **LightGBM**, **CatBoost**, and **XGBoost** ⚙️  
+   - Built multi-modal deep learning models combining text and image embeddings 🧩  
+   - Performed hyperparameter tuning and model selection based on validation SMAPE  
 
-### Constraints:
+4. **Ensembling** 🤝  
+   - Combined multiple model predictions using weighted averaging and stacking for improved robustness ⚖️  
 
-1. You will be provided with a sample output file. Format your output to match the sample output file exactly. 
+---
 
-2. Predicted prices must be positive float values.
+## 🧾 Evaluation Metric
 
-3. Final model should be a MIT/Apache 2.0 License model and up to 8 Billion parameters.
+**Symmetric Mean Absolute Percentage Error (SMAPE)** 📐
 
-### Evaluation Criteria:
+\[
+\text{SMAPE} = \frac{1}{n} \sum \frac{| \text{pred} - \text{actual} |}{(|\text{actual}| + |\text{pred}|)/2}
+\]
 
-Submissions are evaluated using **Symmetric Mean Absolute Percentage Error (SMAPE)**: A statistical measure that expresses the relative difference between predicted and actual values as a percentage, while treating positive and negative errors equally.
+- Range: **0% – 200%** 🔁  
+- Lower value indicates better performance ✅
 
-**Formula:**
+---
+
+## ⚠️ Rules & Constraints
+
+- 🚫 **No external price lookup or scraping** (websites, APIs, or manual lookup).  
+- ⚙️ Model size limited to **≤ 8 Billion parameters**  
+- 📜 Only **MIT** or **Apache 2.0** licensed models allowed  
+- 🔢 All predicted prices must be **positive float values**
+
+---
+
+## 📤 Submission Requirements
+
+Required submissions:
+- `test_out.csv` → Final predictions in the same format as `sample_test_out.csv` 🗂️  
+- **1-page documentation** → Describing methodology, model architecture, and feature engineering 📝  
+- Documentation template: `Documentation_template.md` 📎
+
+---
+
+## 💡 Key Highlights
+
+- Combined **textual** and **visual** features for multi-modal learning 🧠+🖼️  
+- Applied **transfer learning** for both text and images 🔁  
+- Addressed **price outliers** and ensured stable predictions ⚖️  
+- Utilized **ensemble modeling** to improve overall accuracy 🛡️  
+
+---
+
+## 📁 Project Structure
+
 ```
-SMAPE = (1/n) * Σ |predicted_price - actual_price| / ((|actual_price| + |predicted_price|)/2)
+
+Smart_Product_Pricing_Challenge/
+│
+├── dataset/
+│   ├── train.csv
+│   ├── test.csv
+│   ├── sample_test.csv
+│   └── sample_test_out.csv
+│
+├── src/
+│   ├── utils.py          # Helper functions for image download 🔗
+│   └── test.ipynb        # Example notebook 📓
+│
+├── sample_code.py        # Example script 🧩
+├── Documentation_template.md
+└── README.md             # Project documentation 📘
+
 ```
 
-**Example:** If actual price = $100 and predicted price = $120  
-SMAPE = |100-120| / ((|100| + |120|)/2) * 100% = 18.18%
+---
 
-**Note:** SMAPE is bounded between 0% and 200%. Lower values indicate better performance.
+## 🏁 Final Thoughts
 
-### Leaderboard Information:
+This project demonstrates how **Machine Learning**, **Natural Language Processing**, and **Computer Vision** can be combined to solve real-world pricing challenges in e-commerce.  
+The developed solution efficiently analyzes both **textual** and **visual** data to predict optimal prices with accuracy and interpretability.  
 
-- **Public Leaderboard:** During the challenge, rankings will be based on 25K samples from the test set to provide real-time feedback on your model's performance.
-- **Final Rankings:** The final decision will be based on performance on the complete 75K test set along with provided documentation of the proposed approach by the teams.
-
-### Submission Requirements:
-
-1. Upload a `test_out.csv` file in the Portal with the exact same formatting as `sample_test_out.csv`
-
-2. All participating teams must also provide a 1-page document describing:
-   - Methodology used
-   - Model architecture/algorithms selected
-   - Feature engineering techniques applied
-   - Any other relevant information about the approach
-   Note: A sample template for this documentation is provided in Documentation_template.md
-
-### **Academic Integrity and Fair Play:**
-
-**⚠️ STRICTLY PROHIBITED: External Price Lookup**
-
-Participants are **STRICTLY NOT ALLOWED** to obtain prices from the internet, external databases, or any sources outside the provided dataset. This includes but is not limited to:
-- Web scraping product prices from e-commerce websites
-- Using APIs to fetch current market prices
-- Manual price lookup from online sources
-- Using any external pricing databases or services
-
-**Enforcement:**
-- All submitted approaches, methodologies, and code pipelines will be thoroughly reviewed and verified
-- Any evidence of external price lookup or data augmentation from internet sources will result in **immediate disqualification**
-
-**Fair Play:** This challenge is designed to test your machine learning and data science skills using only the provided training data. External price lookup defeats the purpose of the challenge.
-
-
-### Tips for Success:
-
-- Consider both textual features (catalog_content) and visual features (product images)
-- Explore feature engineering techniques for text and image data
-- Consider ensemble methods combining different model types
-- Pay attention to outliers and data preprocessing
+> 💬 *A truly smart model doesn’t just predict prices — it understands products.* 🧠💰🏆
+```
